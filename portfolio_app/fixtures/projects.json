@@ -1,0 +1,32 @@
+[
+{
+    "model": "portfolio_app.project",
+    "pk": 1,
+    "fields": {
+        "title": "Smart Delivery Analytics",
+        "description": "A Django-based machine learning application that predicts delivery time using distance, traffic, weather, preparation time, order details, vehicle type, and day-of-week features. It integrates a trained ML model for real-time predictions, stores prediction history, and provides batch CSV prediction and an analytics dashboard.",
+        "technology": "Python, Django, Machine Learning, SQLite",
+        "github_link": "https://github.com/lohithanjal/delivery-time-prediction"
+    }
+},
+{
+    "model": "portfolio_app.project",
+    "pk": 2,
+    "fields": {
+        "title": "ShopSphere – Django E-Commerce Website",
+        "description": "Developed a full-stack e-commerce web application using Django with product listing, search, category filtering, product detail pages, user authentication, session-based shopping cart, checkout, and order management. Built an admin dashboard for managing products, stock, categories, and customer orders.",
+        "technology": "Python, Django, MySQL, HTML, CSS, JavaScript, Git",
+        "github_link": "https://github.com/lohithanjal/shopsphere-django-ecommerce"
+    }
+},
+{
+    "model": "portfolio_app.project",
+    "pk": 3,
+    "fields": {
+        "title": "SkillGap AI – Resume Career Advisor",
+        "description": "Built a Django web application that analyzes uploaded PDF resumes to recommend job roles and identify skill gaps. Implemented PDF text extraction and automatic skill detection using Python and pypdf. Developed a rule-based skill-matching engine for career-readiness scores, matched and missing skills, learning roadmaps, and interview preparation.",
+        "technology": "Python, Django, SQLite, pypdf, Git, GitHub",
+        "github_link": "https://github.com/lohithanjal/skillgap-ai"
+    }
+}
+]
