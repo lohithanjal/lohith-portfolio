@@ -1,0 +1,168 @@
+
+{% extends 'portfolio_app/base.html' %}
+{% load static %}
+
+{% block content %}
+
+
+<!-- HOME / HERO SECTION -->
+<section class="hero" id="home">
+
+    <p class="hero-subtitle">WELCOME TO MY PORTFOLIO</p>
+
+    <h1>Hi, I'm <span>Lohith Anjal</span></h1>
+
+    <h2>Python Full Stack Developer</h2>
+
+    <p class="hero-description">
+        I build web applications using Python and Django.
+        I enjoy solving problems, learning new technologies,
+        and creating practical software solutions.
+    </p>
+
+    <div class="hero-buttons">
+
+        <a href="#projects" class="hero-btn">
+            Explore My Projects
+        </a>
+
+        <a href="{% static 'portfolio_app/files/Lohith_Anjal_Resume.pdf' %}"
+            class="resume-btn"
+            download>
+            Download Resume
+        </a>
+
+    </div>
+
+</section>
+
+
+
+
+<!-- ABOUT ME SECTION -->
+<section class="about-section" id="about">
+
+    <div class="about-card">
+
+        <p class="about-subtitle">GET TO KNOW ME</p>
+
+        <h2>About Me</h2>
+
+        <p>
+            I'm Lohith Anjal, a Computer Science graduate from
+            CMR University with a passion for Python Full Stack
+            Development and building practical web applications.
+        </p>
+
+        <p>
+            I have developed projects using Python, Django, MySQL,
+            HTML, CSS and Machine Learning. These projects helped
+            me gain practical knowledge of backend development,
+            database management and application development.
+        </p>
+
+        <p>
+            I'm continuously improving my skills in React.js and
+            FastAPI. My goal is to become a skilled Software
+            Developer and contribute to real-world projects.
+        </p>
+
+        <div class="about-highlights">
+            <span>Python Development</span>
+            <span>Django</span>
+            <span>MySQL</span>
+            <span>Web Development</span>
+        </div>
+
+    </div>
+
+</section>
+
+
+<!-- TECHNICAL SKILLS SECTION -->
+<section class="skills-section" id="skills">
+    <h2>Technical Skills</h2>
+
+    <div class="skills-container">
+
+        <div class="skill-card">Python</div>
+        <div class="skill-card">Django</div>
+        <div class="skill-card">FastAPI</div>
+        <div class="skill-card">React.js</div>
+        <div class="skill-card">JavaScript</div>
+        <div class="skill-card">HTML5</div>
+        <div class="skill-card">CSS3</div>
+        <div class="skill-card">MySQL</div>
+        <div class="skill-card">SQLite</div>
+        <div class="skill-card">Git & GitHub</div>
+
+    </div>
+</section>
+
+
+<!-- PROJECTS SECTION -->
+<section class="projects-section" id="projects">
+    <h2>My Projects</h2>
+
+    <div class="projects-container">
+
+        {% for project in projects %}
+
+        <div class="project-card">
+
+            <h3>{{ project.title }}</h3>
+
+            <p>{{ project.description }}</p>
+
+            <p>
+                <strong>Technologies:</strong>
+                {{ project.technology }}
+            </p>
+
+            <a href="{{ project.github_link }}" target="_blank">
+                View on GitHub
+            </a>
+
+        </div>
+
+        {% empty %}
+
+        <p>No projects added yet.</p>
+
+        {% endfor %}
+
+    </div>
+</section>
+
+
+<!-- CONTACT SECTION -->
+<section class="contact-section" id="contact">
+
+    <h2>Contact Me</h2>
+
+    <p>
+        Interested in working together?
+        Feel free to contact me.
+    </p>
+
+    <div class="contact-links">
+
+        <a href="mailto:lohithlohi154@gmail.com">
+            Email Me
+        </a>
+
+        <a href="https://www.linkedin.com/in/lohith-anjal"
+            target="_blank">
+            LinkedIn
+        </a>
+
+        <a href="https://github.com/lohithanjal"
+            target="_blank">
+            GitHub
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}
