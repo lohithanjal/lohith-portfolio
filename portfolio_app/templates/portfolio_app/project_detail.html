@@ -73,7 +73,8 @@
     color: var(--text);
 }
 
-.feature-item p {
+.feature-item p,
+.metric-item p {
     color: var(--muted);
 }
 
@@ -81,10 +82,6 @@
     color: var(--accent2);
     font-size: 1.7rem;
     margin-bottom: 8px;
-}
-
-.metric-item p {
-    color: var(--muted);
 }
 
 .project-actions {
@@ -106,6 +103,7 @@
 
 .project-actions a:hover {
     opacity: 0.85;
+    transform: translateY(-2px);
 }
 
 @media (max-width: 600px) {
@@ -125,21 +123,24 @@
 
     <div class="project-heading">
         <h1>{{ project.title }}</h1>
-
         <p class="project-description">
             {{ project.description }}
         </p>
     </div>
 
+
+    <!-- SMART DELIVERY ANALYTICS -->
+
+    {% if "Smart Delivery" in project.title %}
+
     <div class="detail-card">
         <h2>Project Overview</h2>
-
         <p>
             Smart Delivery Analytics is a Django-based machine learning
-            application designed to predict delivery time using order,
-            traffic, weather, distance, and driver-related information.
-            It helps users estimate delivery duration and analyze
-            prediction results through a dashboard.
+            application designed to predict delivery time using distance,
+            traffic, weather, preparation time, order details, vehicle type,
+            and driver-related information. It provides real-time predictions,
+            prediction history, batch CSV processing, and an analytics dashboard.
         </p>
     </div>
 
@@ -155,12 +156,12 @@
 
             <div class="feature-item">
                 <h3>Multiple Input Factors</h3>
-                <p>Uses distance, traffic, weather, preparation time, vehicle type, and order details.</p>
+                <p>Uses distance, traffic, weather, preparation time, vehicle and order details.</p>
             </div>
 
             <div class="feature-item">
                 <h3>Batch CSV Prediction</h3>
-                <p>Upload a CSV file to generate predictions for multiple deliveries.</p>
+                <p>Upload CSV files to generate predictions for multiple deliveries.</p>
             </div>
 
             <div class="feature-item">
@@ -175,7 +176,7 @@
 
             <div class="feature-item">
                 <h3>Model Comparison</h3>
-                <p>Evaluate different machine learning models using performance metrics.</p>
+                <p>Compare machine learning models using evaluation metrics.</p>
             </div>
 
         </div>
@@ -183,25 +184,22 @@
 
     <div class="detail-card">
         <h2>How It Works</h2>
-
         <p>
             1. The user enters delivery-related information.<br>
-            2. The application processes the input data.<br>
-            3. The trained machine learning model predicts delivery time.<br>
-            4. The prediction is displayed and stored in the database.<br>
+            2. Django processes the input data.<br>
+            3. The trained ML model predicts delivery time.<br>
+            4. The prediction is stored in the database.<br>
             5. Users can view prediction history and analytics.
         </p>
     </div>
 
     <div class="detail-card">
         <h2>Technologies Used</h2>
-
         <p><strong>Programming:</strong> Python</p>
         <p><strong>Framework:</strong> Django</p>
         <p><strong>Machine Learning:</strong> Scikit-learn</p>
         <p><strong>Database:</strong> SQLite</p>
         <p><strong>Frontend:</strong> HTML, CSS</p>
-
         <p><strong>Project Technologies:</strong> {{ project.technology }}</p>
     </div>
 
@@ -209,8 +207,8 @@
         <h2>Machine Learning Performance</h2>
 
         <p>
-            The Linear Regression model achieved the best reported
-            performance during model evaluation.
+            Linear Regression achieved the best reported performance
+            during model evaluation.
         </p>
 
         <div class="metric-grid">
@@ -238,6 +236,178 @@
         </div>
     </div>
 
+
+    <!-- SHOPSPHERE -->
+
+    {% elif "ShopSphere" in project.title %}
+
+    <div class="detail-card">
+        <h2>Project Overview</h2>
+        <p>
+            ShopSphere is a full-stack e-commerce web application
+            developed using Python and Django. Customers can browse
+            products, search and filter categories, add products to
+            their shopping cart, and place orders. Administrators
+            can manage products, stock, categories, and customer orders.
+        </p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Key Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-item">
+                <h3>User Authentication</h3>
+                <p>Customer registration, login, and logout functionality.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Product Management</h3>
+                <p>Display products with descriptions, prices, images, and stock information.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Search and Categories</h3>
+                <p>Search products and browse products by category.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Shopping Cart</h3>
+                <p>Add products to a session-based shopping cart and manage cart items.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Checkout and Orders</h3>
+                <p>Enter delivery details and place customer orders.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Admin Dashboard</h3>
+                <p>Manage products, categories, stock, and customer orders.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <h2>How It Works</h2>
+        <p>
+            1. Customers register or log in.<br>
+            2. They browse products or search by category.<br>
+            3. Selected products are added to the shopping cart.<br>
+            4. Customers provide delivery details at checkout.<br>
+            5. The application creates and stores the order.<br>
+            6. Administrators manage products and customer orders.
+        </p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Technologies Used</h2>
+        <p><strong>Programming:</strong> Python</p>
+        <p><strong>Framework:</strong> Django</p>
+        <p><strong>Database:</strong> MySQL</p>
+        <p><strong>Frontend:</strong> HTML, CSS, JavaScript</p>
+        <p><strong>Version Control:</strong> Git and GitHub</p>
+        <p><strong>Project Technologies:</strong> {{ project.technology }}</p>
+    </div>
+
+
+    <!-- SKILLGAP AI -->
+
+    {% elif "SkillGap" in project.title %}
+
+    <div class="detail-card">
+        <h2>Project Overview</h2>
+        <p>
+            SkillGap AI is a Django-based resume career advisor
+            application. It analyzes uploaded PDF resumes,
+            identifies skills, recommends suitable job roles,
+            and highlights missing skills to help users understand
+            their career readiness.
+        </p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Key Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-item">
+                <h3>Resume Upload</h3>
+                <p>Upload PDF resumes for analysis.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Text Extraction</h3>
+                <p>Extract resume text using Python and PyPDF.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Skill Detection</h3>
+                <p>Identify technical skills from uploaded resumes.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Job Recommendations</h3>
+                <p>Suggest suitable job roles based on detected skills.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Skill Gap Analysis</h3>
+                <p>Identify matched and missing skills for career roles.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Learning Roadmap</h3>
+                <p>Provide learning suggestions and interview preparation guidance.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <h2>How It Works</h2>
+        <p>
+            1. The user uploads a PDF resume.<br>
+            2. The application extracts text from the PDF.<br>
+            3. A rule-based engine identifies skills.<br>
+            4. The system compares skills with job-role requirements.<br>
+            5. It displays career readiness, matched skills,
+            missing skills, and learning suggestions.
+        </p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Technologies Used</h2>
+        <p><strong>Programming:</strong> Python</p>
+        <p><strong>Framework:</strong> Django</p>
+        <p><strong>PDF Processing:</strong> PyPDF</p>
+        <p><strong>Database:</strong> SQLite</p>
+        <p><strong>Version Control:</strong> Git and GitHub</p>
+        <p><strong>Project Technologies:</strong> {{ project.technology }}</p>
+    </div>
+
+
+    <!-- OTHER PROJECTS -->
+
+    {% else %}
+
+    <div class="detail-card">
+        <h2>Project Overview</h2>
+        <p>{{ project.description }}</p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Technologies Used</h2>
+        <p>{{ project.technology }}</p>
+    </div>
+
+    {% endif %}
+
+
+    <!-- GITHUB LINK -->
+
     <div class="detail-card">
         <h2>Source Code</h2>
 
@@ -247,6 +417,7 @@
         </p>
 
         <div class="project-actions">
+
             <a href="{{ project.github_link }}"
                target="_blank"
                rel="noopener noreferrer">
@@ -256,6 +427,7 @@
             <a href="/#projects">
                 Back to Projects
             </a>
+
         </div>
     </div>
 
