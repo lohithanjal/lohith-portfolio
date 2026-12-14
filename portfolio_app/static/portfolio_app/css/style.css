@@ -597,3 +597,124 @@ textarea::placeholder {
         align-items: flex-start;
     }
 }
+
+/* Professional Contact Social Links */
+
+.contact-links {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 18px;
+    margin-top: 30px;
+}
+
+.contact-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 13px 25px;
+    border: 1px solid var(--accent);
+    border-radius: 10px;
+    background: transparent;
+    color: var(--text-color);
+    text-decoration: none;
+    font-size: 16px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+}
+
+.contact-links a:hover {
+    background: var(--accent);
+    color: white;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.contact-links a:first-child {
+    border-color: #0A66C2;
+}
+
+.contact-links a:first-child:hover {
+    background: #0A66C2;
+}
+
+.contact-links a:last-child {
+    border-color: #8B949E;
+}
+
+.contact-links a:last-child:hover {
+    background: #24292F;
+    border-color: #24292F;
+}
+
+@media (max-width: 500px) {
+    .contact-links {
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+
+/* ===== ATTRACTIVE SOCIAL MEDIA BUTTONS ===== */
+
+#contact .contact-links {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 20px;
+    flex-wrap: wrap;
+    margin-top: 35px;
+}
+
+#contact .contact-links a {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 150px;
+    padding: 15px 25px;
+    border-radius: 12px;
+    color: #ffffff !important;
+    text-decoration: none !important;
+    font-size: 16px;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+    transition: all 0.3s ease;
+    box-shadow: 0 5px 15px rgba(0, 0, 0, 0.2);
+}
+
+/* LinkedIn */
+#contact .contact-links a:first-child {
+    background: #0A66C2 !important;
+    border: 1px solid #0A66C2;
+}
+
+/* GitHub */
+#contact .contact-links a:last-child {
+    background: #24292F !important;
+    border: 1px solid #8B949E;
+}
+
+/* Hover Effects */
+#contact .contact-links a:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+}
+
+#contact .contact-links a:first-child:hover {
+    background: #004182 !important;
+}
+
+#contact .contact-links a:last-child:hover {
+    background: #444D56 !important;
+}
+
+@media (max-width: 500px) {
+    #contact .contact-links {
+        flex-direction: column;
+    }
+
+    #contact .contact-links a {
+        width: 100%;
+        box-sizing: border-box;
+    }
+}
