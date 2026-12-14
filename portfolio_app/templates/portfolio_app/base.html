@@ -2,38 +2,74 @@
 {% load static %}
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
+
 <head>
-    <title>My Portfolio</title>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Lohith Anjal | Python Developer{% endblock %}</title>
+
+    <meta name="description" content="Lohith Anjal - Python Full Stack Developer Portfolio">
 
     <link rel="stylesheet" href="{% static 'portfolio_app/css/style.css' %}">
 </head>
 
-<body>
+<body class="dark-theme">
 
-    
-<nav>
-    <a href="/">Home</a>
-    <a href="/#about">About</a>
-    <a href="/#skills">Skills</a>
-    <a href="/#projects">Projects</a>
-    <a href="/#contact">Contact</a>
-</nav>
+    <!-- Navigation -->
+    <header class="header">
+        <nav class="navbar">
 
+            <a href="/" class="logo">
+                Lohith<span>.</span>
+            </a>
 
-    <div class="container">
+            <div class="nav-links" id="navLinks">
+                <a href="/">Home</a>
+                <a href="/#about">About</a>
+                <a href="/#skills">Skills</a>
+                <a href="/#projects">Projects</a>
+                <a href="/#contact">Contact</a>
+            </div>
+
+            <div class="nav-actions">
+
+                <button id="themeToggle" class="theme-toggle"
+                    aria-label="Toggle color theme">
+                    ☀️
+                </button>
+
+                <button class="menu-toggle" id="menuToggle"
+                    aria-label="Toggle navigation">
+                    ☰
+                </button>
+
+            </div>
+
+        </nav>
+    </header>
+
+    <!-- Main Content -->
+    <main class="container">
         {% block content %}
         {% endblock %}
-    </div>
+    </main>
 
-<footer class="footer">
-    <p>© 2026 Lohith Anjal. All Rights Reserved.</p>
-    <p>Designed and Developed by Lohith Anjal</p>
-</footer>
+    <!-- Footer -->
+    <footer class="footer">
 
-    <footer>
-        <p>My Developer Portfolio</p>
+        <h3>Lohith<span>.</span></h3>
+
+        <p>Python Full Stack Developer | Building Practical Solutions</p>
+
+        <p class="copyright">
+            © 2026 Lohith Anjal. All Rights Reserved.
+        </p>
+
     </footer>
+
+    <script src="{% static 'portfolio_app/js/main.js' %}"></script>
 
 </body>
 </html>
