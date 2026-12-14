@@ -4,7 +4,6 @@
 
 {% block content %}
 
-
 <!-- HOME / HERO SECTION -->
 <section class="hero" id="home">
 
@@ -35,8 +34,6 @@
     </div>
 
 </section>
-
-
 
 
 <!-- ABOUT ME SECTION -->
@@ -81,6 +78,7 @@
 
 <!-- TECHNICAL SKILLS SECTION -->
 <section class="skills-section" id="skills">
+
     <h2>Technical Skills</h2>
 
     <div class="skills-container">
@@ -97,11 +95,13 @@
         <div class="skill-card">Git & GitHub</div>
 
     </div>
+
 </section>
 
 
 <!-- PROJECTS SECTION -->
 <section class="projects-section" id="projects">
+
     <h2>My Projects</h2>
 
     <div class="projects-container">
@@ -119,9 +119,19 @@
                 {{ project.technology }}
             </p>
 
-            <a href="{{ project.github_link }}" target="_blank">
-                View on GitHub
-            </a>
+            <div class="project-buttons">
+
+                <a href="{{ project.github_link }}"
+                    target="_blank"
+                    rel="noopener noreferrer">
+                    View on GitHub
+                </a>
+
+                <a href="{% url 'project_detail' project.pk %}">
+                    View Project Details →
+                </a>
+
+            </div>
 
         </div>
 
@@ -132,6 +142,7 @@
         {% endfor %}
 
     </div>
+
 </section>
 
 
@@ -152,12 +163,14 @@
         </a>
 
         <a href="https://www.linkedin.com/in/lohith-anjal"
-            target="_blank">
+            target="_blank"
+            rel="noopener noreferrer">
             LinkedIn
         </a>
 
         <a href="https://github.com/lohithanjal"
-            target="_blank">
+            target="_blank"
+            rel="noopener noreferrer">
             GitHub
         </a>
 

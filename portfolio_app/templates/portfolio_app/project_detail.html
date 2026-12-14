@@ -1,0 +1,264 @@
+
+{% extends 'portfolio_app/base.html' %}
+
+{% block title %}{{ project.title }} | Lohith Anjal{% endblock %}
+
+{% block content %}
+
+<style>
+.project-detail {
+    padding: 45px 0 70px;
+}
+
+.back-link {
+    display: inline-block;
+    margin-bottom: 30px;
+    color: var(--accent2);
+    text-decoration: none;
+}
+
+.project-heading {
+    margin-bottom: 35px;
+}
+
+.project-heading h1 {
+    font-size: 2.6rem;
+    color: var(--accent2);
+    margin-bottom: 15px;
+}
+
+.project-description {
+    color: var(--muted);
+    font-size: 1.05rem;
+    max-width: 900px;
+}
+
+.detail-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 28px;
+    margin-bottom: 25px;
+    box-shadow: var(--shadow);
+}
+
+.detail-card h2 {
+    color: var(--accent2);
+    margin-bottom: 16px;
+    font-size: 1.4rem;
+}
+
+.detail-card p {
+    color: var(--text);
+    line-height: 1.8;
+}
+
+.feature-grid,
+.metric-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 18px;
+}
+
+.feature-item,
+.metric-item {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 20px;
+}
+
+.feature-item h3 {
+    margin-bottom: 10px;
+    color: var(--text);
+}
+
+.feature-item p {
+    color: var(--muted);
+}
+
+.metric-item h3 {
+    color: var(--accent2);
+    font-size: 1.7rem;
+    margin-bottom: 8px;
+}
+
+.metric-item p {
+    color: var(--muted);
+}
+
+.project-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-top: 20px;
+}
+
+.project-actions a {
+    display: inline-block;
+    padding: 12px 22px;
+    background: var(--accent);
+    color: white;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+.project-actions a:hover {
+    opacity: 0.85;
+}
+
+@media (max-width: 600px) {
+    .project-heading h1 {
+        font-size: 2rem;
+    }
+
+    .detail-card {
+        padding: 20px;
+    }
+}
+</style>
+
+<section class="project-detail">
+
+    <a href="/#projects" class="back-link">← Back to Projects</a>
+
+    <div class="project-heading">
+        <h1>{{ project.title }}</h1>
+
+        <p class="project-description">
+            {{ project.description }}
+        </p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Project Overview</h2>
+
+        <p>
+            Smart Delivery Analytics is a Django-based machine learning
+            application designed to predict delivery time using order,
+            traffic, weather, distance, and driver-related information.
+            It helps users estimate delivery duration and analyze
+            prediction results through a dashboard.
+        </p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Key Features</h2>
+
+        <div class="feature-grid">
+
+            <div class="feature-item">
+                <h3>Delivery Prediction</h3>
+                <p>Predict estimated delivery time using a trained machine learning model.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Multiple Input Factors</h3>
+                <p>Uses distance, traffic, weather, preparation time, vehicle type, and order details.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Batch CSV Prediction</h3>
+                <p>Upload a CSV file to generate predictions for multiple deliveries.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Prediction History</h3>
+                <p>Store and review previous delivery predictions.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Analytics Dashboard</h3>
+                <p>View delivery statistics and model analysis.</p>
+            </div>
+
+            <div class="feature-item">
+                <h3>Model Comparison</h3>
+                <p>Evaluate different machine learning models using performance metrics.</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <h2>How It Works</h2>
+
+        <p>
+            1. The user enters delivery-related information.<br>
+            2. The application processes the input data.<br>
+            3. The trained machine learning model predicts delivery time.<br>
+            4. The prediction is displayed and stored in the database.<br>
+            5. Users can view prediction history and analytics.
+        </p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Technologies Used</h2>
+
+        <p><strong>Programming:</strong> Python</p>
+        <p><strong>Framework:</strong> Django</p>
+        <p><strong>Machine Learning:</strong> Scikit-learn</p>
+        <p><strong>Database:</strong> SQLite</p>
+        <p><strong>Frontend:</strong> HTML, CSS</p>
+
+        <p><strong>Project Technologies:</strong> {{ project.technology }}</p>
+    </div>
+
+    <div class="detail-card">
+        <h2>Machine Learning Performance</h2>
+
+        <p>
+            The Linear Regression model achieved the best reported
+            performance during model evaluation.
+        </p>
+
+        <div class="metric-grid">
+
+            <div class="metric-item">
+                <h3>95.16%</h3>
+                <p>R² Score</p>
+            </div>
+
+            <div class="metric-item">
+                <h3>3.95 min</h3>
+                <p>Mean Absolute Error</p>
+            </div>
+
+            <div class="metric-item">
+                <h3>4.91 min</h3>
+                <p>Root Mean Squared Error</p>
+            </div>
+
+            <div class="metric-item">
+                <h3>94.71%</h3>
+                <p>Cross-validation R²</p>
+            </div>
+
+        </div>
+    </div>
+
+    <div class="detail-card">
+        <h2>Source Code</h2>
+
+        <p>
+            Explore the complete source code and implementation
+            of this project on GitHub.
+        </p>
+
+        <div class="project-actions">
+            <a href="{{ project.github_link }}"
+               target="_blank"
+               rel="noopener noreferrer">
+                View on GitHub →
+            </a>
+
+            <a href="/#projects">
+                Back to Projects
+            </a>
+        </div>
+    </div>
+
+</section>
+
+{% endblock %}
